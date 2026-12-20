@@ -1,1 +1,23 @@
-Before starting my project, I will be reading Hands on Machine Learning and taking note of what I learn. 
+Before starting my project, I will be reading Hands on Machine Learning with Python (Pajankar, Ashwin 2022) and taking note of what I learn. 
+
+Day 1 
+- While I have already had some experience with NumPy, I got to get some more practice with Numpy, I found the np.arange(0,10,0.05) function to be particularly useful for plotting. I also 
+got to use a lot of matplotlib.pyplot where I learnt the basics of plotting. Also finally started using a Jupyter notebook, much easier as it lets us run specific code instead of running a whole file. 
+- Got to use pandas as well where I got to use pd.DataFrame(np.arange(0), columns="height") and other such functions . 
+- Got to practice actually using scikitlearn, our first application was using it to utilise a support vector machine which we went over in theory in my introductory machine learning course but it was
+cool actually seeing it in practice, using sklearn.svm using the command svm.SVC(gamma=0.001, C=100.) where SVC stands for support vector classifer. C relates to the tolerance of incorrect 
+classifications and gamma is a parameter for our kernel function. With most implementations, we create an estimator item that we call the fit method, and then we call the predict method. 
+- Also learnt about Data Preprocessing, to actually use data we need to turn our data into numbers / vectors and not all data is originally in that form. E.g., a model that inputs the colours of a flower and 
+outputs the type of flower. In this case our initial data is in the form Green, Red, Blue but we want to be able to describe this data in terms of numbers. One approach could be labelling the colours Green : 0, Red: 1, Blue:2 but this introduces a sense of order which is not often ideal since a lot of models utilise things such as norms and distance. To counteract this, one approach is using a OneHotEncoder which describes each variable 
+with a basis vector, so Green: [1,0,0], Red: [0,1,0] and Blue : [0,0,1], in this case all the variables have equal magnitude and this is one way we can preprocess nominal data. For ordinal variables, we often take inputs with many different variables (e.g. input = (Age, Height, Weight)) which occur on different scales, so when computing distance and norms it helps to bring them to all the same order of magnitude. Two possible ways we can do this is MinMaxScaler where we describe variables in term of their position from the highest and lowest collected value. Another way is using Standard Scaling, which involves measuring variables 
+by their distance from the sample mean (utilises sample mean, sample variance, sample size).
+- Also learnt the understanding text, as computers cannot understand plain text. Natural Language Processing (NLP) is the study of preprocessing text into something that a computer can actually understand. 
+a suitable library for this is NLTK.
+- The Pipeline for NLP follows as Segmentation -> Tokenization -> Stemming and Lemmatization -> Removing Stop words -> Preparing word vectors 
+- Segmentation is the process of sepearting words, some sentences end with a full stop while a full stop can also be used in ... and such. So we much find a 
+more complex approach for segment sentences, one way is using approahces that leverage Maximum Entropy Models 
+- Tokenixztion breaks a sentence into individual components called tokens which are words, characters, numebrs.
+- We find that the same word can be presented in different ways ("worked", "work", "working") all witha  similar meaning but would otherwise be treated as completely different words
+we want a model to be able to reflect their similarites and stemming is the process of extracing the word root.Porter's Stemmer uses a few rules such as SSES -> SS,
+IES -> I, SS -> SS, S -> ' '. E.g. stemmer = PorterStemmer() and stemmer.stem("learning") = "learn". We can see the root word "learn" is extracted here.
+- We find that many words in the English language do not necessarily contain a lot of meaning, words such as "and", "or", "to" and such are not necessary.
